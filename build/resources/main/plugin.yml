@@ -1,0 +1,31 @@
+# =====================================================================
+# SkriptedTweaks – plugin descriptor
+# Loaded by Paper 26.3 and Purpur 26.3 (identical API).
+# =====================================================================
+
+name: SkriptedTweaks
+version: '1.0.0'
+main: de.skriptedtweaks.SkriptedTweaks
+api-version: '26.3'
+description: Server-wide gameplay tweaks for Paper and Purpur (No-Fall protection).
+author: SkriptedTweaks
+website: https://github.com/skriptedtweaks/SkriptedTweaks
+
+# ---------------------------------------------------------------------
+# Commands
+# ---------------------------------------------------------------------
+commands:
+  nofall:
+    description: Schaltet den serverweiten No-Fall-Schutz um (aktivieren/deaktivieren).
+    usage: /nofall
+    permission: skriptedtweaks.nofall
+    permission-message: '&c[SkriptedTweaks] Du hast keine Berechtigung für diesen Command.'
+    aliases: [keinfallschaden]
+
+# ---------------------------------------------------------------------
+# Permissions
+# ---------------------------------------------------------------------
+permissions:
+  skriptedtweaks.nofall:
+    description: Erlaubt es, den globalen No-Fall-Schutz per /nofall umzuschalten.
+    default: op

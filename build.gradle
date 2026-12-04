@@ -1,0 +1,67 @@
+// =====================================================================
+// SkriptedTweaks – build script
+// Target: Minecraft 26.3, Paper API 26.3 (works on Paper AND Purpur).
+//
+// The plugin is compiled strictly against the official Paper API
+// (io.papermc.paper:paper-api) as a compileOnly dependency. Purpur is a
+// fork of Paper that ships the identical Paper API, so the exact same
+// JAR loads on both server softwares without any changes.
+// =====================================================================
+
+plugins {
+    id 'java'
+}
+
+group = project.property('group')
+version = project.property('version')
+description = 'Server-wide gameplay tweaks for Paper/Purpur 26.3 (No-Fall protection).'
+
+repositories {
+    // Official PaperMC maven repository – provides io.papermc.paper:paper-api.
+    maven {
+        name = 'papermc'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+    mavenCentral()
+}
+
+dependencies {
+    // Paper API for Minecraft 26.3 – provided by the server at runtime,
+    // therefore compileOnly (never shaded into the plugin JAR).
+    compileOnly "io.papermc.paper:paper-api:${project.property('paperApiVersion')}"
+}
+
+java {
+    // Minecraft 26.x requires Java 25. Gradle will use this toolchain to
+    // compile; if it is not installed locally it can be auto-provisioned
+    // (see foojay-resolver-convention in settings.gradle).
+    if (project.hasProperty('javaToolchainVersion') &&
+            !project.property('javaToolchainVersion').toString().isEmpty()) {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(
+                    Integer.parseInt(project.property('javaToolchainVersion').toString()))
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('plugin.yml') {
+        expand 'version': project.version.toString()
+    }
+}
+
+jar {
+    archiveBaseName = 'SkriptedTweaks'
+    manifest {
+        attributes(
+                'Implementation-Title'  : 'SkriptedTweaks',
+                'Implementation-Version': project.version
+        )
+    }
+}

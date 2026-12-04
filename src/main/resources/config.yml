@@ -1,0 +1,19 @@
+# =====================================================================
+# SkriptedTweaks – configuration
+#
+# nofall-enabled is written automatically whenever a player runs /nofall
+# and is loaded again on every server start (state survives restarts).
+# =====================================================================
+
+# Global (server-wide) state of the No-Fall protection.
+# true  = players never die from fall damage (they are left with 1/2 heart)
+# false = fall damage works like vanilla
+nofall-enabled: false
+
+# ---------------------------------------------------------------------
+# Messages (support classic & color codes)
+# ---------------------------------------------------------------------
+messages:
+  enabled: "&a[SkriptedTweaks] No-Fall wurde aktiviert."
+  disabled: "&c[SkriptedTweaks] No-Fall wurde deaktiviert."
+  no-permission: "&c[SkriptedTweaks] Du hast keine Berechtigung für diesen Command."
